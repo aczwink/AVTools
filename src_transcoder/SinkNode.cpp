@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of AVTools.
  *
@@ -52,7 +52,7 @@ PortFormat SinkNode::GetInputFormat(uint32 inputPortNumber) const
 
 PortFormat SinkNode::GetOutputFormat(uint32 outputPortNumber) const
 {
-    NOT_IMPLEMENTED_ERROR; //TODO: implement me
+    NOT_IMPLEMENTED_ERROR; //FIXME: implement me
     return {}; //outputs nothing but whatever
 }
 

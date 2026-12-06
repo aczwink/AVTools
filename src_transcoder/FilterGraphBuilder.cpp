@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of AVTools.
  *
@@ -58,7 +58,7 @@ void FilterGraphBuilder::InsertEncoder(DataType dataType, CodingFormatId codingF
 			codingParameters.audio.sampleFormat->sampleType = codingParameters.codingFormat->GetPreferredSampleType();
 			break;
 		default:
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 
 	auto encoder = codingParameters.codingFormat->GetBestMatchingEncoder();
@@ -171,13 +171,13 @@ void FilterGraphBuilder::ConnectToSink()
 		MountPort mountPort = this->Follow(kv.value);
 		auto format = mountPort.node->GetOutputFormat(mountPort.outputPortNumber);
 		bool isTargetFormatSupported = this->IsCodingFormatSupported(sourceStream->codingParameters.dataType, this->sinkNode->Format(), format.frameParameters.codingFormat);
-		ASSERT(isTargetFormatSupported, u8"TODO: reencoding necessary");
+		ASSERT(isTargetFormatSupported, u8"FIXME: reencoding necessary");
 
 		destStream->codingParameters = format.frameParameters;
 
 		if(!format.packetsOrFrames)
 		{
-			NOT_IMPLEMENTED_ERROR; //TODO: encoder required
+			NOT_IMPLEMENTED_ERROR; //FIXME: encoder required
 			//encoding required
 			destStream->codingParameters.codingFormat = this->sinkNode->Format()->GetPreferredCodingFormat(sourceStream->codingParameters.dataType);
 
@@ -253,11 +253,11 @@ void FilterGraphBuilder::SmartConnect(uint32 sourceStreamIndex, Node* target, ui
 					}
 					break;
 				default:
-					NOT_IMPLEMENTED_ERROR; //TODO: implment me
+					NOT_IMPLEMENTED_ERROR; //FIXME: implment me
 			}
 		}
 		mountPort.node->ConnectOutputPortTo(mountPort.outputPortNumber, target, inputPortNumber);
 	}
 	else
-		NOT_IMPLEMENTED_ERROR; //TODO: implment me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implment me
 }
